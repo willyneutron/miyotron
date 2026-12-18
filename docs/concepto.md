@@ -95,8 +95,8 @@ Piezas clave:
 4. **Aislamiento de la corona**: la tija toca la platina del movimiento y la caja. Para usarla como borne hay que aislarla de la caja (por ejemplo con un tubo o junta aislante) y llevarla a un contacto de la PCB.
 5. **Sudor y fugas**: con la caja y la corona expuestas, la piel puede cerrar un camino de fuga entre los bornes. A microamperios de consumo, esa fuga importa.
 6. **Grosor**: movimiento 3,15 mm + PCB-esfera + supercondensador + caja. El supercondensador probablemente va **debajo del movimiento** o a su lado; hay que elegir la caja.
-8. **Interacción con la caja cerrada**: sin botones ni taladros. Se empieza por la corona y los LEDs como sensor de luz (ver [interacción](investigacion/interaccion.md)). Si la corona es también borne de carga, puede chocar con su contacto de reset.
 7. **Pantalla SSD1315**: necesita una ventana en la esfera o ir fuera del barrido de las agujas. Gasta poco si se refresca pocas veces al día, pero también hay que presupuestarla.
+8. **Interacción con la caja cerrada**: sin botones ni taladros. Se empieza por la corona y los LEDs como sensor de luz (ver [interacción](investigacion/interaccion.md)). Si la corona es también borne de carga, puede chocar con su contacto de reset.
 
 ## 8. Próximos pasos
 
