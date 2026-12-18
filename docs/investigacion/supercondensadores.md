@@ -44,13 +44,40 @@ Q_útil = C × (V_carga − V_min)          t = Q_útil / I_media
 6. **Murata DMH (35 mF, 0,4 mm)**: el más fino, pero con muy poca capacidad. Útil sólo si se acepta cargar a diario o como complemento. Fuente: [hoja de datos](https://www.mouser.com/datasheet/2/281/C2M1CXS325DE_Datasheet_DMHA14R5V353M4ATA0-1147037.pdf).
 7. **Seiko CPH3225A (11 mF, chip SMD)**: diminuto, pero sólo da para respaldo de minutos u horas. Interesante como "pila de reserva" junto a otro principal. Fuente: [Seiko Micro Battery](https://www.mouser.com/datasheet/2/360/Seiko_Instruments_MicroBattery_E_20230330_2024Jan_-3561061.pdf).
 
+## Radiales (cilíndricos), añadidos 2026-12-18
+
+Son más baratos y tienen mucha más capacidad por volumen. El precio es la forma: un cilindro de Ø5–6,3 mm. **Tumbado**, suma 5–6,3 mm de grosor, más que el propio movimiento (3,15 mm). Hay dos sitios donde puede ir:
+
+- **En el anillo de PCB alrededor del movimiento**, en la zona ancha (a las 6 o a las 12), donde caben 12–14 mm en recto. Sobresale 2–3 mm por encima o por debajo del movimiento, así que va **por la cara trasera** del anillo.
+- **Debajo del movimiento**, hacia la tapa: más sencillo, pero el reloj engorda unos 5–6 mm.
+
+| # | Pieza | Fabricante | C | V nominal | ESR | Fuga | Tamaño (mm) | Precio aprox. |
+|---|---|---|---|---|---|---|---|---|
+| R1 | **HSH0512-3R8305-R** (híbrido de litio) | Eaton | 3 F | 3,8 V | 9 Ω DC (4 Ω a 1 kHz) | 1,8 µA | Ø5 × 12 (14 máx. con asiento) | ≈ 3,3 $ unidad |
+| R2 | **ADCR-E02R7SA504MB** | Abracon | 0,5 F | 2,7 V | 280 mΩ | 13 µA (especificada) | Ø6,3 × 12,5 | — |
+| R3 | **ADCR-E02R7SA105MB** | Abracon | 1 F | 2,7 V | 240 mΩ | 16 µA (especificada) | Ø6,3 × 12,5 | — |
+
+Fuentes: [Eaton HSH0512](https://www.eaton.com/ph/en-us/skuPage.HSH0512-3R8305-R.html), [DigiKey HSH0512](https://www.digikey.com/en/products/detail/eaton-electronics-division/HSH0512-3R8305-R/26262339), [Abracon ADCR-E02R7S](https://abracon.com/datasheets/ADCR-E02R7S.pdf).
+
+### Notas
+
+- **R1, Eaton HSH (3 F, Ø5 × 12 mm)**: es el más interesante. Es un **condensador híbrido de litio**: más energía, pero con una **tensión mínima** por debajo de la cual se daña (probablemente ≈ 2,5 V, _a confirmar en la hoja de datos de la familia_). Además, 3,8 V supera los 3,6 V del nRF52, así que **hay que cargarlo como mucho a 3,6 V**.
+  - Ventana útil de 3,6 a 2,5 V: `Q ≈ 3 F × 1,1 V = 3,3 C`. Con ≈ 5 µA de consumo más 1,8 µA de fuga, da **≈ 5–6 días**, el doble que el mejor plano.
+  - Su ESR de 9 Ω no aguanta los picos de la radio (≈ 7 mA darían ≈ 60 mV de caída, aceptable) pero sí conviene un cerámico de 22–47 µF en paralelo.
+  - El firmware tiene que **pararse antes de 2,5 V** (aviso de batería baja y apagado) para no dañar la celda.
+- **R2 y R3, Abracon (EDLC de 2,7 V)**: baratos y con ESR baja, pero la **fuga especificada de 13–16 µA** es el triple de todo nuestro consumo. Estas cifras suelen ser conservadoras (medidas a las pocas horas de cargar); la fuga real tras días de carga suele ser mucho menor. Habría que **medirla**. Además, 2,7 V sólo deja 0,9 V de margen hasta 1,8 V.
+
 ## Líneas por investigar
 
 - [ ] **Condensadores de ion-litio (LIC)**: trabajan entre 2,2 y 3,8 V y tienen mucha más densidad de energía que un supercondensador. Los cilíndricos de Taiyo Yuden más pequeños (Ø12,5 × 35 mm, 40 F) no caben, pero hay que buscar formatos botón o planos. Ojo: 3,8 V supera los 3,6 V del nRF52 y no admiten descarga por debajo de 2,2 V.
+- [ ] Hoja de datos de la familia Eaton HSH: tensión mínima, fuga a 3,6 V, ciclos.
+- [ ] Comprobar con la caja elegida si un cilindro de Ø5 × 12 mm cabe tumbado en el anillo.
 - [ ] Confirmar huella y grosor del CAP-XX DMV3N3R0V704 y su disponibilidad.
 - [ ] Medir la fuga real a 3 V de los candidatos 1, 3 y 4 tras 24–96 h de carga.
 - [ ] Buscar más celdas planas de 3 V y 0,3–1 F (Kyocera AVX BestCap, Vinatech, Kemet).
 
 ## Conclusión provisional
+
+**Actualización 2026-12-18**: el radial **Eaton HSH0512-3R8305-R** (3 F, Ø5 × 12 mm) pasa a ser el candidato principal si cabe tumbado en la cara trasera del anillo de PCB. Da unos 5–6 días por carga, a cambio de cuidar la tensión mínima. Lo que sigue es la conclusión anterior, para planos:
 
 Con lo que cabe en un reloj, un supercondensador da **de 1 a 3 días** como mucho con consumo de reloj puro, y menos con BLE. El candidato a probar primero es el **CAP-XX DMV3N3R0V704** (3 V, 700 mF) debajo del movimiento. El **Taiyo Yuden PAS2026** es la alternativa plana. Si la autonomía no es suficiente, la siguiente línea es un LIC.

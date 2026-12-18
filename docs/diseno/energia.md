@@ -41,7 +41,11 @@ Con `Q = C × (V_carga − 1,8 V)` y `t = Q / I`:
 | Taiyo Yuden PAS2026FR2R5504 | 500 mF | 2,5 V | ≈ 1,3 días | ≈ 10 h |
 | Elna DSK-3R3H224U-HL (botón) | 220 mF | 3,3 V | ≈ 1,3 días | ≈ 9 h (ESR alta, ver notas) |
 
+| **Eaton HSH0512-3R8305-R (radial, híbrido)** | 3 F | 3,6 V (máx. del nRF52), hasta ≈ 2,5 V | ≈ 5–6 días con ≈ 5 µA más fuga | |
+
 Tabla completa y fuentes en [supercondensadores](../investigacion/supercondensadores.md).
+
+**Radiales (2026-12-18)**: son más baratos y tienen mucha más capacidad. El Eaton HSH de 3 F (Ø5 × 12 mm) es ahora el candidato principal si cabe tumbado en la cara trasera del anillo. Al ser híbrido de litio, el firmware debe apagar el reloj antes de ≈ 2,5 V y el cargador externo no debe pasar de 3,6 V.
 
 Con el consumo estimado de ≈ 5 µA, el CAP-XX da **≈ 2 días** por carga. **La autonomía no se considera un problema** (decisión 2026-12-18): el Miyotron será un reloj de carga cada uno o dos días, y la carga es casi instantánea. Con 100 mA, pasar el CAP-XX de 1,8 a 3,0 V lleva `0,84 C / 0,1 A ≈ 8 s`.
 
