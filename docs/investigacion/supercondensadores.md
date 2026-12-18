@@ -68,6 +68,18 @@ Fuentes: [Eaton HSH0512](https://www.eaton.com/ph/en-us/skuPage.HSH0512-3R8305-R
   - El firmware tiene que **pararse antes de 2,5 V** (aviso de batería baja y apagado) para no dañar la celda.
 - **R2 y R3, Abracon (EDLC de 2,7 V)**: baratos y con ESR baja, pero la **fuga especificada de 13–16 µA** es el triple de todo nuestro consumo. Estas cifras suelen ser conservadoras (medidas a las pocas horas de cargar); la fuga real tras días de carga suele ser mucho menor. Habría que **medirla**. Además, 2,7 V sólo deja 0,9 V de margen hasta 1,8 V.
 
+## Dónde comprar (España, consultado el 2026-12-18)
+
+Prioridad: envío desde la UE o con aranceles ya incluidos, sin pagar una fortuna.
+
+| Tienda | Pieza | Precio unidad | Por 10 | Envío | Notas |
+|---|---|---|---|---|---|
+| **[Mouser.es](https://www.mouser.es/c/?q=HSH0512-3R8305-R)** | Eaton HSH0512-3R8305-R | 2,68 € | 1,89 € | Gratis a partir de **75 €**. Por debajo cobra portes, del orden de 20 € _(confirmar en el carrito)_ | Precios **DDP**: aranceles e impuestos incluidos, sin sorpresas en la entrega. 1.945 en stock |
+| **[DigiKey.es](https://www.digikey.es/es/products/detail/eaton-electronics-division/HSH0512-3R8305-R/26262339)** | Eaton HSH0512-3R8305-R | 3,05 € + IVA (3,69 €) | 2,13 € + IVA | Umbral de envío gratis similar _(confirmar en el carrito)_ | 678 en stock |
+| [eBay.de, vendedor en Francia](https://www.ebay.de/itm/194417029080) | Eaton 1 F 2,7 V radial 8 × 10 mm (EDLC, no híbrido) | 8 € IVA incl. | — | Sin indicar | Envío dentro de la UE, pero más caro, más grande y con menos capacidad. No compensa |
+
+**Conclusión**: el HSH0512 es barato en sí (≈ 2–3 €). Lo que encarece son los portes de un pedido pequeño. La forma de pagar poco es **juntar el pedido de la fase 0 en Mouser** hasta pasar de 75 €. Por ejemplo, 10 condensadores (≈ 19 €) más un medidor de consumo Nordic Power Profiler Kit II, que hace falta igualmente para las [medidas de la fase 0](../plan/fase-0.md), y algunos pasivos. Farnell y RS no se han podido consultar.
+
 ## Líneas por investigar
 
 - [ ] **Condensadores de ion-litio (LIC)**: trabajan entre 2,2 y 3,8 V y tienen mucha más densidad de energía que un supercondensador. Los cilíndricos de Taiyo Yuden más pequeños (Ø12,5 × 35 mm, 40 F) no caben, pero hay que buscar formatos botón o planos. Ojo: 3,8 V supera los 3,6 V del nRF52 y no admiten descarga por debajo de 2,2 V.
