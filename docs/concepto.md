@@ -63,6 +63,7 @@ Piezas clave:
 - **Movimiento MIYOTA 2035**: 6¾×8''' (≈ 18,5 × 15,3 mm), 3,15 mm de alto, 3 agujas centrales, originalmente con pila SR626SW y unos 3 años de autonomía ([miyotamovement.com](https://miyotamovement.com/product/2035/), [calibercorner](https://calibercorner.com/miyota-caliber-2035)). Diámetros de agujero de agujas: horas 1,20 mm, minutos 0,70 mm, segundos 0,17 mm.
 - **nRF52832** del módulo E73-2G4M04S1B (Cortex-M4F, 512 KB flash, 64 KB RAM, 1,8–3,6 V). Ver [diseño de la PCB](diseno/pcb.md).
 - **Supercondensador** y carga externa. Ver [sistema de energía](diseno/energia.md) y [candidatos](investigacion/supercondensadores.md).
+- **Interacción sin botones**: corona, LEDs como sensor de luz y otras opciones. Ver [comunicarse con el reloj](investigacion/interaccion.md).
 
 ## 5. Cómo funciona el movimiento con nuestra lógica
 
@@ -94,6 +95,7 @@ Piezas clave:
 4. **Aislamiento de la corona**: la tija toca la platina del movimiento y la caja. Para usarla como borne hay que aislarla de la caja (por ejemplo con un tubo o junta aislante) y llevarla a un contacto de la PCB.
 5. **Sudor y fugas**: con la caja y la corona expuestas, la piel puede cerrar un camino de fuga entre los bornes. A microamperios de consumo, esa fuga importa.
 6. **Grosor**: movimiento 3,15 mm + PCB-esfera + supercondensador + caja. El supercondensador probablemente va **debajo del movimiento** o a su lado; hay que elegir la caja.
+8. **Interacción con la caja cerrada**: sin botones ni taladros. Se empieza por la corona y los LEDs como sensor de luz (ver [interacción](investigacion/interaccion.md)). Si la corona es también borne de carga, puede chocar con su contacto de reset.
 7. **Pantalla SSD1315**: necesita una ventana en la esfera o ir fuera del barrido de las agujas. Gasta poco si se refresca pocas veces al día, pero también hay que presupuestarla.
 
 ## 8. Próximos pasos

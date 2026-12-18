@@ -10,3 +10,4 @@ Proyecto en fase de concepto. Toda la documentación de trabajo vive en [`docs/`
 | [Sistema de energía](docs/diseno/energia.md) | Supercondensador, presupuesto de consumo, carga externa por caja y corona |
 | [Diseño de la PCB](docs/diseno/pcb.md) | PCB-esfera, trasplante de componentes del E73-2G4M04S1B, conexión al movimiento |
 | [Investigación: supercondensadores](docs/investigacion/supercondensadores.md) | Candidatos con dimensiones, capacidad, ESR y autonomía estimada |
+| [Investigación: interacción](docs/investigacion/interaccion.md) | Cómo dar órdenes al reloj con la caja cerrada, sin botones |
