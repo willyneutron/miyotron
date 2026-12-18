@@ -63,6 +63,7 @@ Piezas clave:
 - **Movimiento MIYOTA 2035**: 6¾×8''' (≈ 18,5 × 15,3 mm), 3,15 mm de alto, 3 agujas centrales, originalmente con pila SR626SW y unos 3 años de autonomía ([miyotamovement.com](https://miyotamovement.com/product/2035/), [calibercorner](https://calibercorner.com/miyota-caliber-2035)). Diámetros de agujero de agujas: horas 1,20 mm, minutos 0,70 mm, segundos 0,17 mm.
 - **nRF52832** del módulo E73-2G4M04S1B (Cortex-M4F, 512 KB flash, 64 KB RAM, 1,8–3,6 V). Ver [diseño de la PCB](diseno/pcb.md).
 - **Supercondensador** y carga externa. Ver [sistema de energía](diseno/energia.md) y [candidatos](investigacion/supercondensadores.md).
+- **Hora, alimentación del motor y medida de VDD**: ver [electrónica](diseno/electronica.md).
 - **Interacción sin botones**: corona, LEDs como sensor de luz y otras opciones. Ver [comunicarse con el reloj](investigacion/interaccion.md).
 
 ## 5. Cómo funciona el movimiento con nuestra lógica
@@ -99,6 +100,8 @@ Piezas clave:
 8. **Interacción con la caja cerrada**: sin botones ni taladros. Se empieza por la corona y los LEDs como sensor de luz (ver [interacción](investigacion/interaccion.md)). Si la corona es también borne de carga, puede chocar con su contacto de reset.
 
 ## 8. Próximos pasos
+
+- [ ] **[Fase 0](plan/fase-0.md)**: prototipo de banco con el E73 entero, un supercondensador y un 2035 sin electrónica con dos cables a la bobina.
 
 - [ ] Conseguir un 2035 y medir: resistencia de la bobina, forma y duración del pulso, contacto de reset de la corona.
 - [ ] Elegir caja de referencia (diámetro de esfera, profundidad, tubo de corona).

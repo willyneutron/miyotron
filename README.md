@@ -11,3 +11,5 @@ Proyecto en fase de concepto. Toda la documentación de trabajo vive en [`docs/`
 | [Diseño de la PCB](docs/diseno/pcb.md) | PCB-esfera, trasplante de componentes del E73-2G4M04S1B, conexión al movimiento |
 | [Investigación: supercondensadores](docs/investigacion/supercondensadores.md) | Candidatos con dimensiones, capacidad, ESR y autonomía estimada |
 | [Investigación: interacción](docs/investigacion/interaccion.md) | Cómo dar órdenes al reloj con la caja cerrada, sin botones |
+| [Electrónica](docs/diseno/electronica.md) | Hora con el RTC del nRF52, motor Lavet entre dos GPIO, medida de VDD sin divisor |
+| [Fase 0](docs/plan/fase-0.md) | Prototipo de banco y lista de medidas |
