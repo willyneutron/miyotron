@@ -72,6 +72,7 @@ Ventajas:
 - **Barrido de las agujas**: ya no hay choque de altura, pero hay que comprobar que ningún componente alto (cristal, pantalla) supere la holgura bajo la aguja de horas.
 - **Polvo y luz**: el movimiento queda abierto hacia el cristal. El lado esfera del 2035 tiene la rodadura (_motion works_) a la vista. Comprobar que no hay piezas que necesiten la esfera como tapa.
 - **Ancho del anillo**: el E73 completo mide 17,5 × 28,7 mm, pero sólo trasplantamos componentes. El QFN48 de 6 × 6 mm y los cristales caben en un anillo de 6–8 mm. La antena tiene que repartirse por el anillo.
+- **Supercondensador radial**: si se usa uno cilíndrico (p. ej. Eaton HSH Ø5 × 12 mm), va tumbado en un **recorte del anillo**, en la zona ancha. Ver [supercondensadores](../investigacion/supercondensadores.md).
 - **Pantalla SSD1315**: ahora tiene que ir en el anillo, fuera del recorte. A las 6 o a las 12, donde el anillo es más ancho por la forma rectangular del movimiento.
 
 ## Conexiones entre la PCB y el movimiento

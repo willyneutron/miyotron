@@ -50,6 +50,7 @@ Son más baratos y tienen mucha más capacidad por volumen. El precio es la form
 
 - **En el anillo de PCB alrededor del movimiento**, en la zona ancha (a las 6 o a las 12), donde caben 12–14 mm en recto. Sobresale 2–3 mm por encima o por debajo del movimiento, así que va **por la cara trasera** del anillo.
 - **Debajo del movimiento**, hacia la tapa: más sencillo, pero el reloj engorda unos 5–6 mm.
+- **Encajado en un recorte (_cutout_) del anillo de PCB** (propuesta 2026-12-18): el cilindro tumbado se hunde en una ranura de unos 12–14 × 5 mm de la PCB. Así su grosor se reparte a ambos lados de la placa y sobresale menos: con una PCB de 1 mm, un Ø5 asoma ≈ 2 mm por cada cara en lugar de 5 mm por una sola. Las patas se sueldan directamente a pads en el borde de la ranura. Si va en la zona visible, el condensador también queda a la vista, como el resto de la electrónica.
 
 | # | Pieza | Fabricante | C | V nominal | ESR | Fuga | Tamaño (mm) | Precio aprox. |
 |---|---|---|---|---|---|---|---|---|
