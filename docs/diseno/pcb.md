@@ -8,7 +8,7 @@ La PCB hace de **esfera** del reloj:
 
 - La **serigrafía** dibuja índices, marcas de minutos y logotipo.
 - Los componentes del nRF52832 quedan **a la vista** a través del cristal.
-- Por el centro pasan los ejes de las agujas del MIYOTA 2035.
+- El MIYOTA 2035 queda **expuesto entero** en un recorte central; la PCB es un anillo a su alrededor.
 
 ## Punto de partida: módulo Ebyte E73-2G4M04S1B
 
@@ -39,33 +39,40 @@ Datos del módulo ([manual](https://manuals.plus/ebyte/e73-2g4m04s1b-nrf52832-bl
 
 ### Observaciones
 
-- **La antena no se puede trasplantar**: es una pista de cobre de la PCB del E73. Opciones:
-  - redibujar una antena impresa en la propia esfera, que puede ser parte de la estética, siguiendo el diseño de referencia de Nordic o copiando la del E73;
-  - una **antena chip** de 2,4 GHz;
-  - en ambos casos, la radiación sale **hacia el cristal**. Una caja metálica rodea la antena y la desintoniza, así que conviene una red de adaptación ajustable.
+- **La antena no se puede trasplantar**: es una pista de cobre de la PCB del E73. **Decisión (2026-12-18)**: diseñamos una **antena impresa en la propia esfera**, que radie **a través del cristal**.
+  - Tiene que caber en el anillo alrededor del movimiento. Lo más probable es una antena tipo meandro o un arco de F invertida en la zona más ancha (a las 6 o a las 12).
+  - El movimiento metálico en el centro y la caja metálica alrededor la desintonizan: dejar una **red de adaptación en pi** con huellas para ajustar con un analizador de redes (NanoVNA).
+  - Mantener la zona de la antena sin plano de masa debajo y lejos de la platina.
 - Los módulos E73 nuevos vienen con **protección de lectura/escritura** activada. Hay que dejar **pads SWD** (SWDIO, SWDCLK, GND, VDD) accesibles en la parte trasera para hacer un _recover_ y programar.
 - Alternativa más fácil a desoldar: comprar el nRF52832 y los cristales sueltos. Se pierde el "toque" de reutilizar el módulo, pero se gana fiabilidad. Lo dejamos como plan B.
 
-## Geometría de la esfera
+## Geometría de la esfera: movimiento a la vista
+
+**Decisión (2026-12-18)**: la PCB no lleva sólo un agujero para las agujas. Tiene un **recorte del tamaño del movimiento** y el 2035 queda **expuesto entero** en el centro de la esfera. La PCB es un anillo alrededor del movimiento.
+
+Ventajas:
+
+- La PCB queda a la altura de la base del movimiento, no justo debajo de las agujas. Entre la cara visible de la PCB y las agujas hay **toda la altura del movimiento** (≈ 3,15 mm), así que los componentes (QFN48 de 0,85 mm, cristales, LEDs) caben debajo del barrido de las agujas sin agujas especiales.
+- El movimiento se ve, en la línea de la estética "mecanismo y electrónica a la vista".
+- La conexión con la bobina, la platina y el contacto de reset queda **en el mismo plano y accesible**: se puede hacer con hilos o láminas cortas desde el borde del recorte.
+- El anillo de PCB puede hacer también de **suplemento de encaje** (_movement spacer_) que centra el movimiento en la caja.
 
 | Parámetro | Valor | Estado |
 |---|---|---|
 | Movimiento | 2035, ≈ 18,5 × 15,3 mm, 3,15 mm de alto | Dato de fabricante |
-| Diámetro de la esfera | El de la caja elegida (≈ 28–34 mm) | Pendiente elegir caja |
-| Grosor de la PCB | Lo más fino posible: 0,4–0,6 mm | Por decidir según hueco entre esfera y agujas |
-| Agujero central | Para el cañón de horas. Agujas: horas Ø1,20, minutos Ø0,70, segundos Ø0,17 mm | Medir sobre el plano del 2035 |
-| Pies de esfera | En el 2035 a las 7:00 y 11:00 _(a verificar)_, o pegada con adhesivo de esfera | A verificar |
+| Recorte central | Contorno del 2035 más holgura, sacado del plano oficial | Pendiente del plano (_Drawing PDF_ de miyotamovement.com) |
+| Diámetro exterior | El de la caja elegida (≈ 28–34 mm) | Pendiente elegir caja |
+| Anillo útil | ≈ (Ø esfera − 18,5 mm) / 2, es decir ≈ 5–8 mm de ancho en el lado estrecho | Depende de la caja |
+| Grosor de la PCB | Libre, 0,8–1,0 mm da rigidez como suplemento | Por decidir |
+| Altura de la PCB | Cara visible a ras de la base del movimiento o algo más arriba, siempre por debajo de la aguja de horas menos la altura del componente más alto | Medir |
+| Sujeción del movimiento | La propia PCB-anillo con pestañas o tornillos de la caja, en lugar de pies de esfera | A diseñar |
 
-### Choque con las agujas: el problema principal
+### Cosas a vigilar
 
-La aguja de horas pasa a unas décimas de milímetro de la esfera, y un QFN48 mide 0,85 mm de alto. **Los componentes de la cara visible chocarán con las agujas** si están dentro de su barrido. Opciones:
-
-1. Agujas **cortas** y todos los componentes en un **anillo exterior**, fuera del barrido de la aguja de minutos.
-2. Componentes en la cara **trasera** (hacia el movimiento) y en la cara visible sólo serigrafía, cobre expuesto, LEDs de perfil bajo y la antena.
-3. Agujas **elevadas** (tubos de agujas más altos) para ganar holgura. Hay que ver si existen para el 2035.
-4. Esfera **escalonada**: un anillo de rehundido (_chapter ring_) más alto, con los componentes debajo, visibles por ventanas.
-
-Recomendación inicial: **opción 1**, porque mantiene la estética de "electrónica a la vista" sin piezas especiales.
+- **Barrido de las agujas**: ya no hay choque de altura, pero hay que comprobar que ningún componente alto (cristal, pantalla) supere la holgura bajo la aguja de horas.
+- **Polvo y luz**: el movimiento queda abierto hacia el cristal. El lado esfera del 2035 tiene la rodadura (_motion works_) a la vista. Comprobar que no hay piezas que necesiten la esfera como tapa.
+- **Ancho del anillo**: el E73 completo mide 17,5 × 28,7 mm, pero sólo trasplantamos componentes. El QFN48 de 6 × 6 mm y los cristales caben en un anillo de 6–8 mm. La antena tiene que repartirse por el anillo.
+- **Pantalla SSD1315**: ahora tiene que ir en el anillo, fuera del recorte. A las 6 o a las 12, donde el anillo es más ancho por la forma rectangular del movimiento.
 
 ## Conexiones entre la PCB y el movimiento
 
@@ -79,7 +86,7 @@ Al retirar la electrónica del 2035 hay que conectar:
 | Corona tirada | Contacto de reset del 2035 | GPIO con _pull-up_ |
 | + supercondensador | Tija / corona aislada, o directo del condensador | VDD (vía diodo opcional, ver [energía](energia.md)) |
 
-Ideas para la conexión física: aprovechar la placa de circuito original del 2035 como "puente" cortando las pistas del IC y soldando hilos finos; o usar **contactos de muelle** o pogo pins desde la cara trasera de la PCB hasta los pads del movimiento. _(Hay que desmontar un 2035 y ver qué queda accesible.)_
+Con el movimiento en el recorte, la PCB y el movimiento quedan lado a lado. Ideas: aprovechar la placa de circuito original del 2035 como "puente", cortando las pistas del IC y soldando hilos finos hasta pads en el borde del recorte; o **láminas de muelle** desde el borde del recorte hasta los pads del movimiento. _(Hay que desmontar un 2035 y ver qué queda accesible.)_
 
 ## Periféricos
 
@@ -106,8 +113,9 @@ Ideas para la conexión física: aprovechar la placa de circuito original del 20
 ## Preguntas abiertas
 
 - [ ] Elegir caja de referencia: define el diámetro de la esfera y el anillo libre para componentes.
-- [ ] Medir el hueco entre la esfera original del 2035 y la aguja de horas.
-- [ ] Antena impresa o chip, y material de la caja.
+- [ ] Descargar el plano del 2035 y dibujar el contorno del recorte.
+- [ ] Medir la holgura real entre la base del movimiento y la aguja de horas.
+- [ ] Diseñar la antena impresa en el anillo y elegir el material de la caja.
 - [ ] Color de los LEDs según la tensión mínima.
 - [ ] Desmontar un 2035 y fotografiar la placa de circuito y la bobina.
 - [ ] Desmontar un E73 y catalogar los componentes.

@@ -9,7 +9,7 @@ El Miyotron es un reloj de pulsera analógico **híbrido**:
 - La parte mecánica es un movimiento de cuarzo **MIYOTA 2035** (Citizen), del que conservamos el tren de engranajes, el motor paso a paso (motor Lavet), la tija (_stem_) y la corona.
 - La parte electrónica original del Miyota (circuito integrado, cuarzo y pila) se **retira** y se sustituye por nuestra propia lógica basada en un **nRF52832** (BLE), tomado de un módulo **Ebyte E73-2G4M04S1B**.
 - La energía viene de un **supercondensador**, sin circuito de carga. Sus bornes se exponen al exterior usando la **caja y la corona** como contactos para cargarlo con un cargador externo.
-- La **PCB es la esfera**: la serigrafía dibuja índices y marcas, y los componentes del nRF52 quedan a la vista como parte de la estética.
+- La **PCB es la esfera**: la serigrafía dibuja índices y marcas, y los componentes del nRF52 quedan a la vista como parte de la estética. El **movimiento queda expuesto entero** en un recorte central de la PCB.
 
 ## 2. Objetivos y no-objetivos
 
@@ -34,7 +34,7 @@ El Miyotron es un reloj de pulsera analógico **híbrido**:
 | LED de lectura nocturna | LED blanco/cálido que ilumina la esfera a demanda. | Imprescindible |
 | LED(s) RGB de notificación | 1 o más LEDs RGB que avisan de notificaciones recibidas por BLE. | Imprescindible |
 | Pantalla de fecha | OLED **SSD1315 72×40** (0,42") para la fecha. | Opcional |
-| Sincronización por BLE | Ajustar la hora desde el móvil avanzando agujas en modo rápido, corregir la deriva del cristal y recibir notificaciones. | Deseable |
+| Sincronización por BLE | Ajustar la hora desde el móvil avanzando agujas en modo rápido, corregir la deriva del cristal y recibir notificaciones. **Uso puntual: como mucho una vez por minuto.** | Deseable |
 
 ## 4. Arquitectura
 
@@ -82,12 +82,15 @@ Piezas clave:
 | D3 | Supercondensador sin circuito de carga | Sencillez, ciclos de vida casi ilimitados, sin química de litio. |
 | D4 | Caja y corona como bornes de carga | No hay conector visible. |
 | D5 | La PCB hace de esfera | Estética y ahorro de una pieza. |
+| D6 | BLE de uso puntual, como mucho una vez por minuto | Consumo de ≈ 5 µA en total; con ≈ 2 días por carga la autonomía no es un problema. |
+| D7 | Antena impresa en la PCB-esfera, radiando a través del cristal | La antena del E73 es parte de su PCB y no se puede trasplantar. |
+| D8 | Movimiento expuesto entero en un recorte de la PCB, no sólo un agujero para las agujas | Da toda la altura del movimiento como holgura para los componentes bajo las agujas, y deja el mecanismo a la vista. |
 
 ## 7. Riesgos y preguntas abiertas
 
-1. **Autonomía**: un supercondensador que quepa en la caja da del orden de **horas a pocos días** con BLE activo (ver [energía](diseno/energia.md)). Hay que decidir si eso es aceptable o si se acepta un condensador de litio (LIC) o un presupuesto de consumo muy agresivo.
-2. **Antena**: la antena del E73-B es una pista impresa en la PCB del módulo y **no se puede trasplantar**. Hay que diseñar la nuestra en la PCB-esfera o usar una antena chip, y una caja metálica la apantalla.
-3. **Altura entre esfera y agujas**: la aguja de horas va a unas décimas de milímetro de la esfera. Los componentes de la cara visible tienen que quedar fuera del barrido de las agujas o en la cara trasera.
+1. ~~Autonomía~~: resuelto por D6. Con BLE una vez por minuto, el CAP-XX da ≈ 2 días (ver [energía](diseno/energia.md)).
+2. **Antena** (D7): hay que diseñarla en el anillo de PCB alrededor del movimiento. El movimiento y la caja metálica la desintonizan, así que hará falta ajustarla.
+3. ~~Altura entre esfera y agujas~~: resuelto por D8. Queda comprobar que el componente más alto no toca la aguja de horas.
 4. **Aislamiento de la corona**: la tija toca la platina del movimiento y la caja. Para usarla como borne hay que aislarla de la caja (por ejemplo con un tubo o junta aislante) y llevarla a un contacto de la PCB.
 5. **Sudor y fugas**: con la caja y la corona expuestas, la piel puede cerrar un camino de fuga entre los bornes. A microamperios de consumo, esa fuga importa.
 6. **Grosor**: movimiento 3,15 mm + PCB-esfera + supercondensador + caja. El supercondensador probablemente va **debajo del movimiento** o a su lado; hay que elegir la caja.
@@ -97,6 +100,7 @@ Piezas clave:
 
 - [ ] Conseguir un 2035 y medir: resistencia de la bobina, forma y duración del pulso, contacto de reset de la corona.
 - [ ] Elegir caja de referencia (diámetro de esfera, profundidad, tubo de corona).
-- [ ] Cerrar el presupuesto de consumo y el supercondensador.
-- [ ] Decidir antena.
+- [ ] Medir el consumo real y cerrar el supercondensador.
+- [ ] Diseñar la antena impresa en el anillo.
+- [ ] Dibujar el recorte del movimiento a partir del plano oficial del 2035.
 - [ ] Primer esquema y _layout_ de la PCB-esfera.

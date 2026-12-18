@@ -19,18 +19,17 @@ Estimación inicial, pendiente de medir sobre prototipo.
 | Motor Lavet (1 paso/s) | El 2035 original gasta ≈ 1 µA de media en total (SR626SW de ≈ 28 mAh durante 3 años). A 3 V hay que trocear el pulso para no doblar el consumo. | ≈ 0,7–1,5 µA |
 | LED de lectura nocturna | 1 mA durante 3 s, 10 veces al día | ≈ 0,35 µA |
 | LED(s) RGB de notificación | Destellos cortos; similar al LED de noche | ≈ 0,3 µA |
-| BLE | Depende de la estrategia (ver abajo). Anunciar continuamente cada segundo costaría del orden de 10 µA _(a medir)_. | 0–10 µA |
+| BLE | **Como mucho 1 evento por minuto** (decisión 2026-12-18). Un evento corto de anuncio o conexión cuesta del orden de decenas a ≈ 100 µC _(a medir)_; repartido en 60 s da ≈ 0,5–2 µA. | ≈ 0,5–2 µA |
 | SSD1315 (opcional) | Apagada salvo cuando se consulta. En reposo, unos pocos µA _(a verificar en hoja de datos)_. | 0–5 µA |
 | Fuga del supercondensador | ≈ 1 µA/F en celdas CAP-XX de 3 V; hasta 5 µA en algunas | ≈ 0,5–5 µA |
 
-**Escenarios usados para comparar candidatos**: 3 µA ("sólo reloj") y 10 µA ("con BLE").
+**Total estimado con BLE una vez por minuto: ≈ 4–6 µA** (sin pantalla). Los escenarios de la tabla de candidatos, 3 µA y 10 µA, quedan como cota inferior y superior.
 
 ### Estrategia de BLE para ahorrar
 
-- BLE **apagado por defecto**. Se activa durante un tiempo corto:
-  - al **tirar de la corona** (aprovechando el contacto de reset del 2035 como "botón"), o
-  - en ventanas programadas (por ejemplo, una sincronización cada pocas horas).
-- Las notificaciones en tiempo real exigen estar conectado con un intervalo de conexión largo. Es la mayor partida del presupuesto y hay que decidir cuánta inmediatez queremos.
+- **Decisión (2026-12-18)**: BLE de uso puntual, **como mucho una vez por minuto**. Las notificaciones llegan con hasta 1 minuto de retraso.
+- Opciones para implementarlo, a decidir en firmware: un anuncio corto por minuto al que el móvil responde si tiene algo pendiente, o una conexión con intervalo largo (latencia de periférico alta) que despierte cada ≈ 60 s.
+- Además se puede forzar una sincronización al **tirar de la corona** (aprovechando el contacto de reset del 2035 como "botón").
 
 ## Autonomía esperada
 
@@ -44,7 +43,7 @@ Con `Q = C × (V_carga − 1,8 V)` y `t = Q / I`:
 
 Tabla completa y fuentes en [supercondensadores](../investigacion/supercondensadores.md).
 
-**Conclusión provisional**: con un supercondensador el Miyotron será un reloj de **carga diaria o cada pocos días**. A cambio, la carga es casi instantánea: con 100 mA, pasar el CAP-XX de 1,8 a 3,0 V lleva `0,84 C / 0,1 A ≈ 8 s`.
+Con el consumo estimado de ≈ 5 µA, el CAP-XX da **≈ 2 días** por carga. **La autonomía no se considera un problema** (decisión 2026-12-18): el Miyotron será un reloj de carga cada uno o dos días, y la carga es casi instantánea. Con 100 mA, pasar el CAP-XX de 1,8 a 3,0 V lleva `0,84 C / 0,1 A ≈ 8 s`.
 
 ## Carga externa por caja y corona
 
@@ -78,7 +77,7 @@ Opciones que no son un cargador, sólo protección, para discutir:
 
 ## Preguntas abiertas
 
-- [ ] ¿Qué autonomía mínima aceptamos? Decide si basta un supercondensador o hay que ir a un LIC.
+- [x] ¿Qué autonomía aceptamos? Basta un supercondensador; no hace falta ir a un LIC.
 - [ ] ¿Corona como borne, o contactos en la tapa trasera?
 - [ ] ¿Diodo de bloqueo en serie, sí o no?
 - [ ] Forma del cargador externo (base con pinza, cable con pogo pins).
