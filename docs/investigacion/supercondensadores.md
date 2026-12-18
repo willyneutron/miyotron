@@ -78,6 +78,23 @@ Prioridad: envío desde la UE o con aranceles ya incluidos, sin pagar una fortun
 | **[DigiKey.es](https://www.digikey.es/es/products/detail/eaton-electronics-division/HSH0512-3R8305-R/26262339)** | Eaton HSH0512-3R8305-R | 3,05 € + IVA (3,69 €) | 2,13 € + IVA | Umbral de envío gratis similar _(confirmar en el carrito)_ | 678 en stock |
 | [eBay.de, vendedor en Francia](https://www.ebay.de/itm/194417029080) | Eaton 1 F 2,7 V radial 8 × 10 mm (EDLC, no híbrido) | 8 € IVA incl. | — | Sin indicar | Envío dentro de la UE, pero más caro, más grande y con menos capacidad. No compensa |
 
+### AliExpress
+
+No se han podido abrir los anuncios de AliExpress desde la herramienta de investigación, así que no hay precios verificados. Lo que aparece en búsquedas:
+
+- **Condensadores de ion-litio genéricos de 3,8 V**: el más pequeño visto es de **10 F en Ø6,3 × 13 mm** (anuncio de Amazon de la marca HNEJA, el mismo producto que circula por AliExpress). Sería 3 veces la capacidad del Eaton HSH a cambio de 1,3 mm más de diámetro. Referencia de marca comparable en distribuidor: Tecate TPLC-3R8-10MR8X14 (10 F, 3,8 V, Ø8 × 14).
+- **EDLC genéricos de 2,7 V y 1 F** en lotes de 50–100 unidades, de Ø6,8 × 10 mm.
+- El Eaton HSH original no aparece; si aparece, es probable que sea una reetiqueta.
+
+Riesgos para nuestro caso:
+
+- **Fuga sin especificar**: es el parámetro que más nos importa (consumimos ≈ 5 µA) y en los genéricos no se publica.
+- **Capacidad inflada** o celdas reetiquetadas.
+- **Tensión mínima desconocida** en los de litio: sin hoja de datos no sabemos dónde cortar.
+- Para evitar aduanas: filtrar por "Envío desde: España" o comprar productos Choice, que llegan con el IVA cobrado en el pago.
+
+Si se compran, **medir capacidad y fuga** de cada unidad antes de usarla (cargar a 3,6 V, desconectar y registrar la caída de tensión durante 24–72 h).
+
 **Conclusión**: el HSH0512 es barato en sí (≈ 2–3 €). Lo que encarece son los portes de un pedido pequeño. La forma de pagar poco es **juntar el pedido de la fase 0 en Mouser** hasta pasar de 75 €. Por ejemplo, 10 condensadores (≈ 19 €) más un medidor de consumo Nordic Power Profiler Kit II, que hace falta igualmente para las [medidas de la fase 0](../plan/fase-0.md), y algunos pasivos. Farnell y RS no se han podido consultar.
 
 ## Líneas por investigar
