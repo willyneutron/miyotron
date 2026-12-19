@@ -1,7 +1,7 @@
 # Investigación: comunicarse con el reloj con la caja cerrada
 
 > Volver al [concepto](../concepto.md)
-> Restricción (2026-12-18): **sin taladrar la caja y sin botones**. Un acelerómetro complicaría demasiado el diseño.
+> Restricción (2026-12-18): **sin taladrar la caja y sin botones**. El acelerómetro se valoró después como periférico opcional (BMA400).
 
 El BLE ya cubre todo lo que se haga desde el móvil. Aquí buscamos formas de dar órdenes **en el propio reloj**: despertar el BLE, encender el LED de noche, entrar en modo de emparejamiento, ver la fecha o el nivel de carga.
 
@@ -18,6 +18,7 @@ Ordenadas de menos a más componentes.
 | 5 | Detección del cargador | Ninguno, o una resistencia | ≈ 0 | Alta | Para modos especiales |
 | 6 | NFC del nRF52832 | Bobina impresa en la PCB y condensadores de sintonía | 0 (lo alimenta el campo del móvil) | Media con caja metálica | A investigar |
 | 7 | Golpecitos detectados por la bobina del Lavet | Ninguno | Bajo | Desconocida | A investigar |
+| 8 | Acelerómetro BMA400 (opcional) | Un chip LGA 2 × 2 mm y su desacoplo | < 1 µA | Alta | Periférico opcional, ver [electrónica](../diseno/electronica.md#periférico-opcional-acelerómetro-bosch-bma400) |
 
 ### 1. La corona
 

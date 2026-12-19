@@ -40,3 +40,26 @@ Todo va colgado del supercondensador, **sin regulador**:
 - El ADC (**SAADC**) puede leer VDD por una **entrada interna**, con ganancia 1/6 y referencia interna de 0,6 V, lo que cubre hasta 3,6 V.
 - Ventajas: ningún componente ni pin extra, y ningún divisor resistivo que vacíe el condensador con su corriente continua.
 - Usos: ajustar el pulso del motor, avisar de batería baja y, si se usa un condensador híbrido de litio, **apagarse antes de su tensión mínima** (≈ 2,5 V, ver [energía](energia.md)).
+
+## Periférico opcional: acelerómetro Bosch BMA400
+
+Añadido el 2026-12-18 como **posible periférico**, no imprescindible.
+
+| Dato | Valor |
+|---|---|
+| Consumo | **< 1 µA** en modo de bajo consumo |
+| Alimentación | Desde **1,72 V**, compatible con la descarga del supercondensador |
+| Componentes extra | Sólo condensador de desacoplo e I²C. Se pueden usar los _pull-up_ internos del nRF52 (son débiles, ≈ 13 kΩ; vale para I²C lento con pistas cortas) |
+| Funciones integradas | Contador de pasos, detección de toque y de actividad, con **interrupción para despertar al nRF52** |
+| Encapsulado | LGA de 2 × 2 mm: soldadura con pasta y aire caliente, igual que el resto del trasplante |
+
+Usos posibles:
+
+- **Encender el LED de noche al girar la muñeca**.
+- **Gestos** (doble toque, giro) como entrada sin botones. Complementa a la corona y a los LEDs como sensor de luz (ver [interacción](../investigacion/interaccion.md)).
+- **Contador de pasos** básico, sincronizado por BLE.
+
+Descartado en la misma conversación:
+
+- **Pulso óptico**: consume demasiado para un supercondensador.
+- El **sensor de temperatura interno del nRF52** existe, pero no se considera una función del reloj.

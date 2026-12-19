@@ -23,7 +23,7 @@ El Miyotron es un reloj de pulsera analógico **híbrido**:
 **No-objetivos (de momento)**
 
 - Circuito de carga, gestión de batería o carga inalámbrica.
-- Pantalla táctil, sensores de actividad, etc.
+- Pantalla táctil, pulso óptico u otros sensores de alto consumo. (El acelerómetro BMA400 queda como periférico opcional.)
 - Mover las agujas de forma independiente (el 2035 tiene un único motor para las tres agujas).
 
 ## 3. Funcionalidad
@@ -34,6 +34,7 @@ El Miyotron es un reloj de pulsera analógico **híbrido**:
 | LED de lectura nocturna | LED blanco/cálido que ilumina la esfera a demanda. | Imprescindible |
 | LED(s) RGB de notificación | 1 o más LEDs RGB que avisan de notificaciones recibidas por BLE. | Imprescindible |
 | Pantalla de fecha | OLED **SSD1315 72×40** (0,42") para la fecha. | Opcional |
+| Acelerómetro BMA400 | Gestos (girar la muñeca para el LED, doble toque) y contador de pasos básico. < 1 µA. Ver [electrónica](diseno/electronica.md#periférico-opcional-acelerómetro-bosch-bma400). | Opcional |
 | Sincronización por BLE | Ajustar la hora desde el móvil avanzando agujas en modo rápido, corregir la deriva del cristal y recibir notificaciones. **Uso puntual: como mucho una vez por minuto.** | Deseable |
 
 ## 4. Arquitectura
