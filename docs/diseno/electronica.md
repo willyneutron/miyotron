@@ -43,7 +43,7 @@ Todo va colgado del supercondensador, **sin regulador**:
 
 ## Periférico opcional: acelerómetro Bosch BMA400
 
-Añadido el 2026-12-18 como **posible periférico**, no imprescindible.
+Añadido el 2026-12-19 como **posible periférico**, no imprescindible.
 
 | Dato | Valor |
 |---|---|
